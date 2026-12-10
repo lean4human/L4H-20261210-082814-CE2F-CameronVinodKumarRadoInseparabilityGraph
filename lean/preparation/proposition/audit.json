@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The infinite Rado graph rules out empty and finite witnesses. All additional isolated vertices would have to be included in the isomorphism.",
+      "clause": "existence-whole-isomorphism",
+      "conclusion": "The graph isomorphism is bijective on all vertices and preserves and reflects adjacency. This is exact realization of the Rado graph.",
+      "definitions": "The two graphs are the inseparability graph from Definition 3.1(ii) and the binary presentation of the countably infinite Rado graph.",
+      "dependencies": "Mathlib supplies TopologicalSpace, natural numbers and SimpleGraph isomorphism. The target defines both graphs directly.",
+      "hypotheses": "The final sentence imposes only countability and the graph isomorphism condition. TopologicalSpace permits an arbitrary topology.",
+      "nonvacuity": "Rado has edges and nonedges and every vertex has neighbors. A topology must satisfy a substantive constraint on its entire carrier.",
+      "quantifiers": "Remark 10.9 asks for existence of some countable topological space. Lean existentially chooses one topology and an inhabitant of the graph isomorphism type.",
+      "scope_and_credit": "Cameron and Vinod Kumar pose this exact question in Remark 10.9, p. 31. TrureTuring separately supplies the affirmative result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Isolated points are retained as vertices. They cannot be omitted from the graph isomorphism by choosing an induced subgraph.",
+      "clause": "entire-carrier",
+      "conclusion": "The graph isomorphism bijects the entire underlying space with the entire binary Rado vertex set.",
+      "definitions": "The opening of Definition 3.1 gives vertex set X for all five graphs. SimpleGraph X has precisely this vertex type.",
+      "dependencies": "The graph constructor sets adjacency, symmetry and looplessness on X itself. The type SimpleGraph X supplies the full vertex domain.",
+      "hypotheses": "An arbitrary topology t on X is the parameter. No requirement that points be nonisolated is placed on forming the graph.",
+      "nonvacuity": "Counting all points is essential because the rational-ray construction has additional isolated vertices, which the original question asks to avoid.",
+      "quantifiers": "For a topology t on X the graph uses every element of X as a vertex, with no selected vertex subtype.",
+      "scope_and_credit": "The whole-carrier definition comes from Definition 3.1, p. 7. The relevance of isolated vertices is explicit in Remark 10.9, p. 31.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When x=y the guard excludes loops. For distinct points, a disjoint pair of neighborhoods witnesses nonadjacency.",
+      "clause": "neighborhood-adjacency",
+      "conclusion": "Adjacency is equivalent to distinctness together with the universal nonempty intersection property, preserving the paper’s biconditional.",
+      "definitions": "Definition 3.1(ii) names the neighborhoods V and W. Renaming them U and V leaves the universal intersection condition unchanged.",
+      "dependencies": "Mathlib nhds uses the explicit topology t. Set intersection nonemptiness gives the adjacency test, and commutativity yields symmetry.",
+      "hypotheses": "The neighborhood choices are taken under the same topology t. The distinctness guard agrees with the convention of Definition 3.1.",
+      "nonvacuity": "The whole carrier belongs to each neighborhood filter. The universal test is meaningful and must also hold for all smaller neighborhoods.",
+      "quantifiers": "For distinct x and y the formula universally ranges over U in the neighborhood filter of x and V in the neighborhood filter of y.",
+      "scope_and_credit": "The neighborhood relation is Definition 3.1(ii), p. 7, of the source paper. The upstream solution uses precisely the same predicate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Finite and empty countable carriers cannot satisfy the isomorphism because the Rado graph has infinitely many vertices.",
+      "clause": "countable-carrier-transport",
+      "conclusion": "Every source witness transfers to a topology on ℕ with the required isomorphism. Conversely every Lean witness is a countable topological space.",
+      "definitions": "Transporting a topology along a carrier bijection preserves neighborhood filters and the nonempty intersection condition between corresponding points.",
+      "dependencies": "The ingredients are Mathlib TopologicalSpace ℕ and invariance of the neighborhood intersection relation under a transported topology.",
+      "hypotheses": "Countability and the desired graph isomorphism force the carrier cardinality. The topology itself remains unrestricted.",
+      "nonvacuity": "The fixed natural-number carrier is countably infinite. Choosing an arbitrary topology alone does not guarantee the graph isomorphism.",
+      "quantifiers": "The arbitrary countable source witness must be countably infinite because a graph isomorphism bijects its vertices with those of Rado.",
+      "scope_and_credit": "The source question is for some countable topological space. Fixing ℕ is an equivalent mathematical representation of the original quantifier.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal vertices cannot be adjacent since both inequalities fail. The least significant bit has index zero and absent higher bits have value zero.",
+      "clause": "binary-rado",
+      "conclusion": "For m<n adjacency holds exactly when n.testBit m = true. Reversal preserves adjacency and strict inequalities ensure looplessness.",
+      "definitions": "Nat.testBit uses zero-based binary digits, and Boolean true represents digit one. This is the standard binary model of Rado.",
+      "dependencies": "The fixed source file uses the same bit predicate at lines 32–36 and records its finite extension property in the theorem at lines 319–322.",
+      "hypotheses": "The binary graph requires only its natural-number vertex domain. Strict order selects the larger natural number for the bit test.",
+      "nonvacuity": "Finite disjoint demands on adjacency and nonadjacency have fresh witnesses by the finite extension property of the binary Rado graph.",
+      "quantifiers": "In each ordered pair the larger natural number supplies the bit whose index is the smaller number. The other disjunct covers reversed order.",
+      "scope_and_credit": "The paper denotes Rado by R in §10.2, p. 29, with reference [9]. The binary presentation is the equivalent graph chosen for Lean.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "dd1eec85d74f84f4291aa3b26ac16ca834fff87ec355a5cb2686223edd1db980",
+  "repository": "lean4human/L4H-20261210-082814-CE2F-CameronVinodKumarRadoInseparabilityGraph",
+  "reviewer_operation": "site-review-KUhI3CRyTNp__TRSgx5mVlf45pMSRSK6vJrGQ_kvlJ0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Remark 10.9 (p. 31) asks the single open question of exact whole-carrier Rado realization following the construction with extra isolated vertices. Definition 3.1(ii) (p. 7) specifies all vertices, distinctness, and universally intersecting neighborhoods. The graph isomorphism forces countably infinite cardinality, so the topology may equivalently be transported to ℕ. The standard binary Rado model is the graph specified by the frozen assumption and Lean predicate. The decoded English and Chinese text retains each of these requirements and imposes no added topological hypothesis. The finite realization question in §7 and the cograph/chordality question in §8.1 have answers in Theorem 7.3, Proposition 8.3 and Remark 8.4(i). The five anchored clauses account for the complete source question, and credit for the later fixed formal proof is separate from credit for the original question.",
+  "source_digest": "3187d402a03316ab774ea399a0f30427d6183a0d833bc71f4099581e3c586396",
+  "target_id": "proposition"
+}

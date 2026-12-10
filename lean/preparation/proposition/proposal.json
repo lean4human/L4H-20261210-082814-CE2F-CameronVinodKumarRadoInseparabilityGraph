@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a countable topological space $X$ whose inseparability graph $\\operatorname{Ins}(X)$ is isomorphic to the Rado graph?",
+      "id": "existence-whole-isomorphism",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ t : TopologicalSpace ℕ,\n    Nonempty (CameronVinodKumarRemark109.inseparabilityGraph t ≃g\n      CameronVinodKumarRemark109.binaryRado)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The vertex set of $\\operatorname{Ins}(X)$ is all of $X$.",
+      "id": "entire-carrier",
+      "lean_fragment": "def CameronVinodKumarRemark109.inseparabilityGraph {X : Type*}\n    (t : TopologicalSpace X) : SimpleGraph X where",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Distinct points $x,y\\in X$ are adjacent exactly when $U\\cap V\\ne\\varnothing$ for every neighbourhood $U$ of $x$ and every neighbourhood $V$ of $y$.",
+      "id": "neighborhood-adjacency",
+      "lean_fragment": "Adj x y := x ≠ y ∧ ∀ U ∈ @nhds X t x, ∀ V ∈ @nhds X t y, (U ∩ V).Nonempty",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The question allows any topology on the countable carrier. A space witnessing the isomorphism is countably infinite, so transporting its topology along a bijection lets the Lean formulation use $\\mathbb{N}$ as the carrier.",
+      "id": "countable-carrier-transport",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ t : TopologicalSpace ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the binary presentation of the Rado graph, for $m<n$ the vertices $m$ and $n$ are adjacent exactly when the bit of $n$ at position $m$ is $1$, with position $0$ at the least significant bit.",
+      "id": "binary-rado",
+      "lean_fragment": "Adj x y := (x < y ∧ y.testBit x = true) ∨ (y < x ∧ x.testBit y = true)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-abc9beb59a342478a51ab639215a35eff5969bfa",
+  "reading": {
+    "en": {
+      "contribution": "The target represents a topology on ℕ and a full-carrier graph isomorphism with the binary Rado graph. It encodes the complete original question in a proposition suitable for formal verification.",
+      "credit": "Peter J. Cameron and Vinod Kumar P. B. posed Remark 10.9 in arXiv:2610.14783v1. The affirmative formal result is registered separately in TrureTuring at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "motivation": "The rational-ray construction of Remark 10.9 gives the Rado graph together with countably many isolated vertices. The original question asks for exact realization on a countable space.",
+      "statement": "Does there exist a countable topological space $X$ whose inseparability graph $\\operatorname{Ins}(X)$ is isomorphic to the Rado graph?\n\nThe vertex set of $\\operatorname{Ins}(X)$ is all of $X$. Distinct points $x,y\\in X$ are adjacent exactly when $U\\cap V\\ne\\varnothing$ for every neighbourhood $U$ of $x$ and every neighbourhood $V$ of $y$.",
+      "title": "Realizing the Rado Graph as an Inseparability Graph (Cameron–Vinod Kumar, Remark 10.9)"
+    },
+    "zh": {
+      "contribution": "冻结命题在自然数上选择拓扑，要求其不可分离图与标准二进制 Rado 图存在整底集图同构，保留原题的完整存在性要求。",
+      "credit": "原题由 Peter J. Cameron 与 Vinod Kumar P. B. 在 arXiv:2610.14783v1 评注 10.9 中提出。肯定方向的形式化解答由 TrureTuring 在固定提交 1161e97e2525bf5f234321685d4420c8c52f30a4 登记。",
+      "motivation": "评注 10.9 中的有理射线构造在 Rado 图之外增加可数多个孤立顶点，原题询问能否在可数空间的整个底集上实现 Rado 图。",
+      "statement": "是否存在一个可数拓扑空间 $X$，使其不可分离图 $\\operatorname{Ins}(X)$ 与 Rado 图同构？\n\n$\\operatorname{Ins}(X)$ 的顶点集是整个 $X$。不同的两点 $x,y\\in X$ 相邻，当且仅当对 $x$ 的每个邻域 $U$ 和 $y$ 的每个邻域 $V$，都有 $U\\cap V\\ne\\varnothing$。",
+      "title": "Rado 图的不可分离图实现（Cameron–Vinod Kumar，评注 10.9）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-082814-CE2F-CameronVinodKumarRadoInseparabilityGraph",
+  "review_scope": {
+    "boundary_cases": "Empty or finite carriers cannot meet the Rado isomorphism. Distinctness excludes loops. All vertices, including potential isolated points, occur in the graph.",
+    "correspondence": {
+      "conclusion": "The target existentially asserts a topology on ℕ and a graph isomorphism on all vertices with the binary Rado graph. This is the positive direction of the original question.",
+      "correspondence": "Every witness is countably infinite by the graph isomorphism. Moving its topology along a bijection with ℕ preserves neighborhood intersections and gives the target. Every target witness supplies the original countable space.",
+      "definitions": "Definition 3.1(ii), p. 7, specifies the whole vertex set, distinctness, and the universal neighborhood intersection predicate. The graph on ℕ is the standard binary Rado graph.",
+      "hypotheses": "The source allows an arbitrary countable topological space. Separation axioms, second countability and invariance conditions are absent from the question.",
+      "reviewer": "site-review-KUhI3CRyTNp__TRSgx5mVlf45pMSRSK6vJrGQ_kvlJ0",
+      "scope": "The target covers the complete open question in Remark 10.9. The removal of isolated vertices is the authors’ equivalent description of exact realization. The finite realization and cograph/chordality questions have answers in the same paper.",
+      "source_statement": "The final sentence of Remark 10.9 in §10.2, p. 31, asks whether some countable topological space has inseparability graph isomorphic to the Rado graph."
+    },
+    "dependencies": "Target.lean imports Mathlib and defines both graphs directly. The fixed TrureTuring theorem supplies the later proof, whose elaboration and verification remain for the server and repository CI.",
+    "domains": "A source witness must be countably infinite and may be identified with ℕ. Both graphs use all natural numbers as their vertices. Neighborhoods are sets in the explicit topology’s point filters.",
+    "nonvacuity": "Rado has nonedges and edges and the finite extension property on a countable infinite carrier. The required topology must realize the specified adjacency relation everywhere.",
+    "preparer": "site-publication-abc9beb59a342478a51ab639215a35eff5969bfa",
+    "reviewer": "site-review-KUhI3CRyTNp__TRSgx5mVlf45pMSRSK6vJrGQ_kvlJ0",
+    "source_sha256": "3187d402a03316ab774ea399a0f30427d6183a0d833bc71f4099581e3c586396",
+    "target_digest": "fa0e4bf444d27e988d40ba3fd59ebe41fa9cc3f155ea39b3f4f32485db5a55bd"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter J. Cameron",
+      "Vinod Kumar P. B."
+    ],
+    "locator": "§10.2, Remark 10.9, p. 31 (printed and PDF), final sentence. Definition 3.1(ii) is on p. 7.",
+    "path": "README.md",
+    "prior_credit": "Cameron and Vinod Kumar give a countable realization of the Rado graph together with isolated vertices in Remark 10.9. At the cited fixed revision, TrureTuring proves realization up to isomorphism on the whole carrier with a second-countable T₁ topology.",
+    "revision": "abc9beb59a342478a51ab639215a35eff5969bfa",
+    "sha256": "3187d402a03316ab774ea399a0f30427d6183a0d833bc71f4099581e3c586396"
+  },
+  "source_digest": "3187d402a03316ab774ea399a0f30427d6183a0d833bc71f4099581e3c586396",
+  "sources": {
+    "README.md": {
+      "sha256": "3187d402a03316ab774ea399a0f30427d6183a0d833bc71f4099581e3c586396"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Set TopologicalSpace\nopen scoped SimpleGraph\n\n/-- The binary presentation of the Rado graph on the natural numbers. -/\ndef CameronVinodKumarRemark109.binaryRado : SimpleGraph ℕ where\n  Adj x y := (x < y ∧ y.testBit x = true) ∨ (y < x ∧ x.testBit y = true)\n  symm := ⟨fun _ _ h => h.symm⟩\n  loopless := ⟨fun x h => h.elim (fun h => Nat.lt_irrefl x h.1) (fun h => Nat.lt_irrefl x h.1)⟩\n\n/-- Adjacency of distinct points means every pair of their neighbourhoods meets. -/\ndef CameronVinodKumarRemark109.inseparabilityGraph {X : Type*}\n    (t : TopologicalSpace X) : SimpleGraph X where\n  Adj x y := x ≠ y ∧ ∀ U ∈ @nhds X t x, ∀ V ∈ @nhds X t y, (U ∩ V).Nonempty\n  symm := by\n    constructor\n    intro x y h\n    refine ⟨h.1.symm, fun U hU V hV => ?_⟩\n    simpa only [Set.inter_comm V U] using h.2 V hV U hU\n  loopless := ⟨fun _ h => h.1 rfl⟩\n\n/-- Cameron and Vinod Kumar, Remark 10.9. -/\ndef wishpool_target_prop : Prop :=\n  ∃ t : TopologicalSpace ℕ,\n    Nonempty (CameronVinodKumarRemark109.inseparabilityGraph t ≃g\n      CameronVinodKumarRemark109.binaryRado)\n",
+    "state": "preparing",
+    "target_digest": "fa0e4bf444d27e988d40ba3fd59ebe41fa9cc3f155ea39b3f4f32485db5a55bd"
+  },
+  "target_id": "proposition"
+}
